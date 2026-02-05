@@ -37,6 +37,11 @@ int main(int argc, char* argv[]) {
     bool running = true;
 
     while (running){
+
+        Uint32 now = SDL_GetTicks();
+        float dt = (now - lastTick) / 1000.0f;
+        lastTick = now;
+
         SDL_Event event;
         while (SDL_PollEvent(&event)){
             if (event.type == SDL_QUIT) running = false;
@@ -44,6 +49,9 @@ int main(int argc, char* argv[]) {
 
         SDL_SetRenderDrawColor(renderer, 170, 220, 255, 255);
         SDL_RenderClear(renderer);
+
+        player.update(dt);
+        player.render(renderer);
 
         SDL_RenderPresent(renderer);
     }
