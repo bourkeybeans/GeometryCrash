@@ -1,6 +1,7 @@
 #include <SDL.h>
 #include <iostream>
 #include "Game.h"
+#include "Level.h"
 
 int main(int argc, char* argv[])
 {
@@ -22,7 +23,8 @@ int main(int argc, char* argv[])
         window, -1, SDL_RENDERER_ACCELERATED
     );
 
-    Game game(renderer);
+    LevelType type = LevelType::Loop;
+    Game game(renderer, LevelType::Loop);
     game.run();
 
     SDL_DestroyRenderer(renderer);
