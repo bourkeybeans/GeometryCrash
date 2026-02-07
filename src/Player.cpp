@@ -9,52 +9,27 @@ Player::Player(float x, float y, int size)
       y(y),
       vy(0.0f),
       size(size),
-      onGround(false)
+      grounded(false),
+      mode(GameMode::Cube)
 {
 }
 
 void Player::update(float dt)
 {
-    // Apply gravity
-    vy += GRAVITY * dt;
-    y += vy * dt;
-
-    // Ground collision
-    if (y >= GROUND_Y)
-    {
-        y = GROUND_Y;
-        vy = 0.0f;
-        onGround = true;
-    }
+    prevY = y;
+    handleGravity(dt);
 }
 
 void Player::handleGravity(float dt)
 {
-    vy += GRAVITY * dt;
-    y += vy * dt;
-}
-
-void Player::handleJumping()
-{
-    const Uint8* keys = SDL_GetKeyboardState(nullptr);
-
-    if (keys[SDL_SCANCODE_SPACE] && onGround)
+    if (!grounded)
     {
-        vy = JUMP_VELOCITY;
-        onGround = false;
+        vy += GRAVITY * dt;
+        y += vy * dt;
     }
 }
 
 
-void Player::handleGrounding()
-{
-    if (y >= GROUND_Y)
-    {
-        y = GROUND_Y;
-        vy = 0.0f;
-        onGround = true;
-    }
-}
 
 void Player::render(SDL_Renderer* renderer)
 {
@@ -69,3 +44,49 @@ void Player::render(SDL_Renderer* renderer)
     SDL_RenderFillRect(renderer, &rect);
 }
 
+SDL_Rect Player::getBounds() const
+{
+    return SDL_Rect{
+        static_cast<int>(x),
+        static_cast<int>(y),
+        size,
+        size
+    };
+}
+
+void Player::reset(){
+    x = 200.0f;
+    y = 0.0f;
+}
+
+void Player::setY(float y){
+    this->y = y;
+}
+
+void Player::setVy(float vy){
+    this->vy = vy;
+}
+
+float Player::getVy(){
+    return this->vy;
+}
+
+void Player::setGrounded(bool isGrounded){
+    this->grounded = isGrounded;
+}
+
+GameMode Player::getMode(){
+    return this->mode;
+}
+
+float Player::getPrevY(){
+    return this->prevY;
+}
+
+void Player::setPrevY(float py){
+    this->prevY = py;
+}
+
+bool Player::isGrounded() const{
+    return grounded;
+}

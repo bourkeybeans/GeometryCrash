@@ -1,7 +1,12 @@
 #pragma once
 #include <SDL.h>
 
-
+enum class GameMode{
+    Cube,
+    Ship,
+    Wave,
+    Ball
+};
 
 class Player {
     public:
@@ -9,14 +14,28 @@ class Player {
 
         void update(float dt);
         void render(SDL_Renderer* renderer);
-        void handleJumping();
         void handleGravity(float dt);
         void handleGrounding();
+        void reset();
+
+
+        SDL_Rect getBounds() const;
+        void setY(float y);
+        void setVy(float vy);
+        void setGrounded(bool isGrounded);
+        float getVy();
+        float getPrevY();
+        void setPrevY(float py);
+        GameMode getMode();
+        bool isGrounded() const;
+
 
     private:
         float x;
         float y;
         float vy;
+        float prevY;
         int size;
-        bool isGrounded;
-}
+        bool grounded;
+        GameMode mode;
+};
