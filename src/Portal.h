@@ -5,7 +5,9 @@
 enum class PortalType{
     Ship,
     Cube,
-    Wave
+    Wave,
+    Ball,
+    UFO
 };
 
 class Portal {

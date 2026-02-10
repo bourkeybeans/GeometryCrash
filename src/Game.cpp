@@ -77,7 +77,7 @@ void Game::checkCollisions()
         }
 
         // Ship and UFOrules
-        if (player.getMode() == GameMode::Ship)
+        if (player.getMode() == GameMode::UFO || player.getMode() == GameMode::Ship)
         {
             if (obstacle.getType() == ObstacleType::Solid)
             {

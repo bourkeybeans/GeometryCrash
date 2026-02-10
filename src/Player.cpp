@@ -31,6 +31,10 @@ void Player::update(float dt)
     if (jumpBufferTime <= 0.0f)
         jumpBuffered = false;
 
+    if (mode == GameMode::Ship && thrusting)
+    {
+        vy -= 1200.0f * dt; // tune later
+    }
 
     prevY = y;
     handleGravity(dt);
@@ -139,6 +143,9 @@ void Player::handleInput(const SDL_Event& event)
             handleShipInput(event);
             break;
 
+        case GameMode::UFO:
+            handleUFOInput(event);
+            break;
     }
 }
 
@@ -153,7 +160,7 @@ void Player::handleCubeInput(const SDL_Event& event)
     }
 }
 
-void Player::handleShipInput(const SDL_Event& event)
+void Player::handleUFOInput(const SDL_Event& event)
 {
     if (event.type == SDL_KEYDOWN &&
         event.key.keysym.sym == SDLK_SPACE)
@@ -167,6 +174,22 @@ void Player::handleShipInput(const SDL_Event& event)
         // stop thrust
     }
 }
+
+void Player::handleShipInput(const SDL_Event& event)
+{
+    if (event.type == SDL_KEYDOWN &&
+        event.key.keysym.sym == SDLK_SPACE)
+    {
+        thrusting = true;
+    }
+
+    if (event.type == SDL_KEYUP &&
+        event.key.keysym.sym == SDLK_SPACE)
+    {
+        thrusting = false;
+    }
+}
+
 
 
 

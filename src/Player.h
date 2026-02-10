@@ -6,7 +6,8 @@ enum class GameMode{
     Ship,
     Cube,
     Wave,
-    Ball
+    Ball,
+    UFO
 };
 
 class Player {

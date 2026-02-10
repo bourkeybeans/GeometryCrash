@@ -1,7 +1,6 @@
 #pragma once
 #include "LevelDefinition.h"
 
-
 inline void addStandardFloor(
     LevelDefinition& level,
     int tileCount,
@@ -24,21 +23,20 @@ inline void addStandardFloor(
     }
 }
 
-
 inline LevelDefinition EndlessLevel1()
 {
     LevelDefinition level;
     level.type = LevelType::Loop;
 
-    constexpr int TILE_COUNT = 3;
     constexpr int FLOOR_WIDTH = 400;
+    constexpr int TILE_COUNT  = 6; // enough room for content
 
     level.length = TILE_COUNT * FLOOR_WIDTH;
 
     addStandardFloor(level, TILE_COUNT);
 
     level.obstacles.push_back({
-        800.0f,
+        600.0f,
         360.0f,
         40,
         40,
@@ -46,12 +44,16 @@ inline LevelDefinition EndlessLevel1()
     });
 
     level.portals.push_back({
-        1500.0f,
+        1000.0f,
+        320.0f,
+        PortalType::UFO
+    });
+
+    level.portals.push_back({
+        1600.0f,
         320.0f,
         PortalType::Ship
     });
 
-
     return level;
 }
-
