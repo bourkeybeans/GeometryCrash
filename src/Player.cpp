@@ -5,6 +5,8 @@
 constexpr float GRAVITY = 2000.0f;
 constexpr float JUMP_VELOCITY = -700.0f;
 constexpr float GROUND_Y = 400.0f;
+constexpr float SHIP_THRUST = 3200.0f;
+
 
 Player::Player(float x, float y, int size)
     : x(x),
@@ -33,8 +35,14 @@ void Player::update(float dt)
 
     if (mode == GameMode::Ship && thrusting)
     {
-        vy -= 1200.0f * dt; // tune later
+        vy -= 3000.0f * dt;   // start here
     }
+
+    std::cout
+    << "[UPDATE] mode=" << static_cast<int>(mode)
+    << " vy=" << vy
+    << " grounded=" << grounded
+    << "\n";
 
     prevY = y;
     handleGravity(dt);
@@ -93,7 +101,10 @@ float Player::getVy(){
 }
 
 void Player::setGrounded(bool isGrounded){
-    this->grounded = isGrounded;
+   if (mode == GameMode::Ship)
+        return;
+
+    grounded = isGrounded;
 }
 
 GameMode Player::getMode(){
@@ -116,18 +127,23 @@ bool Player::isGrounded() const{
 void Player::transform(const Portal& portal)
 {
     GameMode newMode = static_cast<GameMode>(portal.getType());
-    std::cout << "GameMode changed\n";
+
+    std::cout
+        << "[TRANSFORM] from mode=" << static_cast<int>(mode)
+        << " to mode=" << static_cast<int>(newMode)
+        << "\n";
 
     if (mode == newMode)
         return;
 
     mode = newMode;
 
-    // reset motion when switching modes
     vy = 0.0f;
     grounded = false;
 
-    std::cout << "GameMode changed\n";
+    std::cout
+        << "[TRANSFORM DONE] current mode=" << static_cast<int>(mode)
+        << "\n";
 }
 
 
@@ -163,17 +179,13 @@ void Player::handleCubeInput(const SDL_Event& event)
 void Player::handleUFOInput(const SDL_Event& event)
 {
     if (event.type == SDL_KEYDOWN &&
-        event.key.keysym.sym == SDLK_SPACE)
+        event.key.keysym.sym == SDLK_SPACE &&
+        !event.key.repeat)
     {
-        vy = -600.0f; // thrust up
-    }
-
-    if (event.type == SDL_KEYUP &&
-        event.key.keysym.sym == SDLK_SPACE)
-    {
-        // stop thrust
+        vy = -600.0f; // single hop
     }
 }
+
 
 void Player::handleShipInput(const SDL_Event& event)
 {

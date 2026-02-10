@@ -93,7 +93,7 @@ void Game::checkCollisions()
                 float playerBottom = playerBounds.y + playerBounds.h;
 
                 // Clamp to floor but NEVER grounded
-                if (playerBottom > obstacleTop)
+                if (playerBottom > obstacleTop && player.getVy() > 0)
                 {
                     player.setY(obstacleTop - playerBounds.h);
                     player.setVy(0);
