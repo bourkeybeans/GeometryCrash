@@ -1,0 +1,138 @@
+#include "Game.h"
+#include <SDL.h>
+#include "Level.h"
+
+Game::Game(SDL_Renderer* renderer, const LevelDefinition& def)
+    : renderer(renderer),
+      running(true),
+      lastTick(SDL_GetTicks()),
+      player(200.0f, 0.0f, 30),
+      level(def),
+      jumpBuffered(false),
+      jumpBufferTime(0.0f)
+{
+    world.scrollSpeed = 300.0f;
+    world.gravity = 2000.0f;
+}
+
+
+
+void Game::run()
+{
+    while (running)
+    {
+        // timing
+        Uint32 now = SDL_GetTicks(); // get how long games been running in milliseconds
+        float dt = (now - lastTick) / 1000.0f; // convert  to deltatime
+        lastTick = now; // store current time so next frame can compare its deltatime
+
+        // process pending SDL requests (input)
+        handleEvents();
+        update(dt); // game log ic updates
+        render(); // draw
+    }
+}
+
+void Game::handleEvents()
+{
+    SDL_Event event;
+    while (SDL_PollEvent(&event))
+    {
+        if (event.type == SDL_QUIT)
+            running = false;
+
+        if (jumpOccured(event))
+        {
+            jumpBuffered = true;
+            jumpBufferTime = 0.15f; // 150 ms buffer
+        }
+
+    }
+}
+
+bool Game::jumpOccured(SDL_Event event){
+     if (event.type == SDL_KEYDOWN &&
+            event.key.keysym.sym == SDLK_SPACE && // event.key.skysm.sym infomation about the key
+            !event.key.repeat){
+                return true;
+            }
+    return false;
+}
+
+
+void Game::update(float dt)
+{
+    player.setGrounded(false);
+    player.update(dt);
+    level.update(dt, world);
+
+    checkCollisions();
+
+    // CONSUME JUMP BUFFER
+    if (jumpBuffered && player.isGrounded())
+    {
+        player.setVy(-700.0f);
+        player.setGrounded(false);
+        jumpBuffered = false;
+    }
+
+    // tick down buffer timer
+    jumpBufferTime -= dt;
+    if (jumpBufferTime <= 0.0f)
+    {
+        jumpBuffered = false;
+    }
+}
+
+
+void Game::checkCollisions()
+{
+    SDL_Rect playerBounds = player.getBounds();
+
+
+    for (const auto& obstacle : level.getObstacles())
+    {
+        SDL_Rect obstacleBounds = obstacle.getBounds();
+        if (SDL_HasIntersection(&playerBounds, &obstacleBounds))
+        {
+            if (obstacle.getType() == ObstacleType::Lethal)
+            {
+                player.reset();
+                level.reset();
+            }
+            if (obstacle.getType() == ObstacleType::Solid ||
+                obstacle.getType() == ObstacleType::Floor)
+            {
+                float obstacleTop = obstacleBounds.y;
+                float playerBottom = playerBounds.y + playerBounds.h;
+
+                // Landing or staying on top
+                if (player.getVy() >= 0 &&
+                    playerBounds.y < obstacleTop &&
+                    playerBottom > obstacleTop)
+                {
+                    player.setY(obstacleTop - playerBounds.h);
+                    player.setVy(0);
+                    player.setGrounded(true);
+                }
+            }
+        }
+
+    }
+
+    for (const auto& portal : level.getPortals())
+    {
+        SDL_Rect playerBounds = player.getBounds();
+    }
+}
+
+void Game::render()
+{
+    SDL_SetRenderDrawColor(renderer, 170, 220, 255, 255);
+    SDL_RenderClear(renderer);
+
+    player.render(renderer);
+    level.render(renderer);
+
+    SDL_RenderPresent(renderer);
+}
