@@ -42,9 +42,13 @@ bool Portal::isActive() const
     return active;
 }
 
+void Portal::activate(){
+    this->active = true;
+}
+
 void Portal::deactivate()
 {
-    active = false;
+    this->active = false;
 }
 
 void Portal::reset()
@@ -69,3 +73,4 @@ void Portal::setX(float newX)
 {
     x = newX;
 }
+

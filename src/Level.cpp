@@ -93,3 +93,8 @@ const std::vector<Portal>& Level::getPortals() const
 {
     return portals;
 }
+
+std::vector<Portal>& Level::getPortals()
+{
+    return portals;
+}

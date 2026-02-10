@@ -15,12 +15,14 @@ public:
 
     const std::vector<Obstacle>& getObstacles() const;
     const std::vector<Portal>& getPortals() const;
+    std::vector<Portal>& getPortals();
 
 private:
     LevelType type;
     float length; // how wide the level is
     std::vector<Obstacle> floorTiles;
     std::vector<Obstacle> obstacles;
-    std::vector<Portal> portals; 
+    std::vector<Portal> portals;
+    
 };
 

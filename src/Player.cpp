@@ -1,4 +1,6 @@
 #include "Player.h"
+#include <iostream>
+
 
 constexpr float GRAVITY = 2000.0f;
 constexpr float JUMP_VELOCITY = -700.0f;
@@ -89,4 +91,44 @@ void Player::setPrevY(float py){
 
 bool Player::isGrounded() const{
     return grounded;
+}
+
+
+void Player::transform(const Portal& portal)
+{
+    GameMode newMode = static_cast<GameMode>(portal.getType());
+    std::cout << "GameMode changed\n";
+
+    if (mode == newMode)
+        return;
+
+    mode = newMode;
+
+    // reset motion when switching modes
+    vy = 0.0f;
+    grounded = false;
+
+    std::cout << "GameMode changed\n";
+}
+
+
+void Player::handleInput(const Uint8* keys){
+{
+    switch (mode)
+    {
+        case GameMode::Cube:
+            handleCubeInput(keys);
+            break;
+
+        case GameMode::Ship:
+            handleShipInput(keys);
+            break;
+
+        case GameMode::Wave:
+            handleWaveInput(keys);
+            break;
+    }
+}
+
+
 }

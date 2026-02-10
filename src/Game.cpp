@@ -120,9 +120,20 @@ void Game::checkCollisions()
 
     }
 
-    for (const auto& portal : level.getPortals())
+    for (auto& portal : level.getPortals())
     {
-        SDL_Rect playerBounds = player.getBounds();
+        if (!portal.isActive()) continue;
+
+        SDL_Rect portalBounds = portal.getBounds();
+        if (SDL_HasIntersection(&playerBounds, &portalBounds))
+        {
+            player.transform(portal);
+            portal.deactivate();
+        }
+        else
+        {
+            portal.activate();
+        }
     }
 }
 

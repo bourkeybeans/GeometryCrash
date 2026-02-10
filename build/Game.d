@@ -47,8 +47,8 @@ build/Game.o: src/Game.cpp src/Game.h /opt/homebrew/include/SDL2/SDL.h \
   /opt/homebrew/include/SDL2/SDL_timer.h \
   /opt/homebrew/include/SDL2/SDL_version.h \
   /opt/homebrew/include/SDL2/SDL_locale.h \
-  /opt/homebrew/include/SDL2/SDL_misc.h src/Player.h src/Level.h \
-  src/Obstacle.h src/WorldSettings.h src/LevelDefinition.h src/Portal.h
+  /opt/homebrew/include/SDL2/SDL_misc.h src/Player.h src/Portal.h \
+  src/WorldSettings.h src/Level.h src/Obstacle.h src/LevelDefinition.h
 src/Game.h:
 /opt/homebrew/include/SDL2/SDL.h:
 /opt/homebrew/include/SDL2/SDL_main.h:
@@ -101,8 +101,8 @@ src/Game.h:
 /opt/homebrew/include/SDL2/SDL_locale.h:
 /opt/homebrew/include/SDL2/SDL_misc.h:
 src/Player.h:
+src/Portal.h:
+src/WorldSettings.h:
 src/Level.h:
 src/Obstacle.h:
-src/WorldSettings.h:
 src/LevelDefinition.h:
-src/Portal.h:

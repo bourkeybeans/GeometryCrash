@@ -47,7 +47,7 @@ build/Player.o: src/Player.cpp src/Player.h \
   /opt/homebrew/include/SDL2/SDL_timer.h \
   /opt/homebrew/include/SDL2/SDL_version.h \
   /opt/homebrew/include/SDL2/SDL_locale.h \
-  /opt/homebrew/include/SDL2/SDL_misc.h
+  /opt/homebrew/include/SDL2/SDL_misc.h src/Portal.h src/WorldSettings.h
 src/Player.h:
 /opt/homebrew/include/SDL2/SDL.h:
 /opt/homebrew/include/SDL2/SDL_main.h:
@@ -99,3 +99,5 @@ src/Player.h:
 /opt/homebrew/include/SDL2/SDL_version.h:
 /opt/homebrew/include/SDL2/SDL_locale.h:
 /opt/homebrew/include/SDL2/SDL_misc.h:
+src/Portal.h:
+src/WorldSettings.h:

@@ -19,6 +19,7 @@ class Portal {
     PortalType getType() const;
     bool isActive() const;
     void deactivate();
+    void activate();
 
     bool isOffScreen() const;
     float getX() const;

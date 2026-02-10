@@ -1,11 +1,11 @@
 #pragma once
 #include <SDL.h>
+#include "Portal.h"
 
 enum class GameMode{
     Cube,
     Ship,
-    Wave,
-    Ball
+    Wave
 };
 
 class Player {
@@ -16,8 +16,9 @@ class Player {
         void render(SDL_Renderer* renderer);
         void handleGravity(float dt);
         void handleGrounding();
+        void handleInput(const Uint8* keys);
         void reset();
-        void transform();
+        void transform(const Portal& portal);
 
 
         SDL_Rect getBounds() const;
