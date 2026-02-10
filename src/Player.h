@@ -17,6 +17,7 @@ class Player {
         void handleGravity(float dt);
         void handleGrounding();
         void reset();
+        void transform();
 
 
         SDL_Rect getBounds() const;
