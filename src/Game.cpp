@@ -7,9 +7,7 @@ Game::Game(SDL_Renderer* renderer, const LevelDefinition& def)
       running(true),
       lastTick(SDL_GetTicks()),
       player(200.0f, 0.0f, 30),
-      level(def),
-      jumpBuffered(false),
-      jumpBufferTime(0.0f)
+      level(def)
 {
     world.scrollSpeed = 300.0f;
     world.gravity = 2000.0f;
@@ -41,72 +39,79 @@ void Game::handleEvents()
         if (event.type == SDL_QUIT)
             running = false;
 
-        if (jumpOccured(event))
-        {
-            jumpBuffered = true;
-            jumpBufferTime = 0.15f; // 150 ms buffer
-        }
-
+        player.handleInput(event);
     }
 }
 
-bool Game::jumpOccured(SDL_Event event){
-     if (event.type == SDL_KEYDOWN &&
-            event.key.keysym.sym == SDLK_SPACE && // event.key.skysm.sym infomation about the key
-            !event.key.repeat){
-                return true;
-            }
-    return false;
-}
+
 
 
 void Game::update(float dt)
 {
-    player.setGrounded(false);
     player.update(dt);
+
     level.update(dt, world);
 
     checkCollisions();
-
-    // CONSUME JUMP BUFFER
-    if (jumpBuffered && player.isGrounded())
-    {
-        player.setVy(-700.0f);
-        player.setGrounded(false);
-        jumpBuffered = false;
-    }
-
-    // tick down buffer timer
-    jumpBufferTime -= dt;
-    if (jumpBufferTime <= 0.0f)
-    {
-        jumpBuffered = false;
-    }
 }
+
 
 
 void Game::checkCollisions()
 {
     SDL_Rect playerBounds = player.getBounds();
 
-
     for (const auto& obstacle : level.getObstacles())
     {
         SDL_Rect obstacleBounds = obstacle.getBounds();
-        if (SDL_HasIntersection(&playerBounds, &obstacleBounds))
+
+        if (!SDL_HasIntersection(&playerBounds, &obstacleBounds))
+            continue;
+
+        // Always lethal 
+        if (obstacle.getType() == ObstacleType::Lethal)
         {
-            if (obstacle.getType() == ObstacleType::Lethal)
+            player.reset();
+            level.reset();
+            return;
+        }
+
+        // Ship and UFOrules
+        if (player.getMode() == GameMode::Ship)
+        {
+            if (obstacle.getType() == ObstacleType::Solid)
             {
+                // Ship hitting solid = death
                 player.reset();
                 level.reset();
+                return;
             }
+
+            if (obstacle.getType() == ObstacleType::Floor)
+            {
+                float obstacleTop = obstacleBounds.y;
+                float playerBottom = playerBounds.y + playerBounds.h;
+
+                // Clamp to floor but NEVER grounded
+                if (playerBottom > obstacleTop)
+                {
+                    player.setY(obstacleTop - playerBounds.h);
+                    player.setVy(0);
+                }
+            }
+
+            continue; // skip Cube logic
+        }
+
+        //  Cube rules 
+        if (player.getMode() == GameMode::Cube)
+        {
             if (obstacle.getType() == ObstacleType::Solid ||
                 obstacle.getType() == ObstacleType::Floor)
             {
                 float obstacleTop = obstacleBounds.y;
                 float playerBottom = playerBounds.y + playerBounds.h;
 
-                // Landing or staying on top
                 if (player.getVy() >= 0 &&
                     playerBounds.y < obstacleTop &&
                     playerBottom > obstacleTop)
@@ -117,8 +122,9 @@ void Game::checkCollisions()
                 }
             }
         }
-
     }
+
+
 
     for (auto& portal : level.getPortals())
     {
@@ -130,9 +136,9 @@ void Game::checkCollisions()
             player.transform(portal);
             portal.deactivate();
         }
-        else
+            else
         {
-            portal.activate();
+                portal.activate();
         }
     }
 }

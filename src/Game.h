@@ -25,6 +25,4 @@ private:
     Player player;
     Level level;
 
-    bool jumpBuffered;
-    float jumpBufferTime;
 };

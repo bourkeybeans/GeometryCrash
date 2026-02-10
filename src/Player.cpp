@@ -12,12 +12,26 @@ Player::Player(float x, float y, int size)
       vy(0.0f),
       size(size),
       grounded(false),
-      mode(GameMode::Cube)
+      mode(GameMode::Cube),
+      jumpBuffered(false),
+      jumpBufferTime(0.0f)
 {
 }
 
 void Player::update(float dt)
 {
+    if (jumpBuffered && isGrounded())
+    {
+        setVy(-700.0f);
+        setGrounded(false);
+        jumpBuffered = false;
+    }
+
+    jumpBufferTime -= dt;
+    if (jumpBufferTime <= 0.0f)
+        jumpBuffered = false;
+
+
     prevY = y;
     handleGravity(dt);
 }
@@ -57,6 +71,7 @@ SDL_Rect Player::getBounds() const
 }
 
 void Player::reset(){
+    mode = GameMode::Cube;
     x = 200.0f;
     y = 0.0f;
 }
@@ -112,23 +127,53 @@ void Player::transform(const Portal& portal)
 }
 
 
-void Player::handleInput(const Uint8* keys){
+void Player::handleInput(const SDL_Event& event)
 {
     switch (mode)
     {
         case GameMode::Cube:
-            handleCubeInput(keys);
+            handleCubeInput(event);
             break;
 
         case GameMode::Ship:
-            handleShipInput(keys);
+            handleShipInput(event);
             break;
 
-        case GameMode::Wave:
-            handleWaveInput(keys);
-            break;
+    }
+}
+
+void Player::handleCubeInput(const SDL_Event& event)
+{
+    if (event.type == SDL_KEYDOWN &&
+        event.key.keysym.sym == SDLK_SPACE &&
+        !event.key.repeat)
+    {
+        jumpBuffered = true;
+        jumpBufferTime = 0.15f;
+    }
+}
+
+void Player::handleShipInput(const SDL_Event& event)
+{
+    if (event.type == SDL_KEYDOWN &&
+        event.key.keysym.sym == SDLK_SPACE)
+    {
+        vy = -600.0f; // thrust up
+    }
+
+    if (event.type == SDL_KEYUP &&
+        event.key.keysym.sym == SDLK_SPACE)
+    {
+        // stop thrust
     }
 }
 
 
+
+
+void Player::onJumpOccured()
+{
+    jumpBuffered = true;
+    jumpBufferTime = 0.15f;
 }
+

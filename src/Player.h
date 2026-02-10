@@ -3,9 +3,10 @@
 #include "Portal.h"
 
 enum class GameMode{
-    Cube,
     Ship,
-    Wave
+    Cube,
+    Wave,
+    Ball
 };
 
 class Player {
@@ -14,11 +15,18 @@ class Player {
 
         void update(float dt);
         void render(SDL_Renderer* renderer);
+
         void handleGravity(float dt);
         void handleGrounding();
-        void handleInput(const Uint8* keys);
+
         void reset();
         void transform(const Portal& portal);
+        void onJumpOccured();
+
+        void handleInput(const SDL_Event& event);
+        void handleCubeInput(const SDL_Event& event);
+        void handleUFOInput(const SDL_Event& event);
+        void handleShipInput(const SDL_Event& event);
 
 
         SDL_Rect getBounds() const;
@@ -40,4 +48,7 @@ class Player {
         int size;
         bool grounded;
         GameMode mode;
+        bool jumpBuffered;
+        float jumpBufferTime;
+        bool thrusting = false;
 };
