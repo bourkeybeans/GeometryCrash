@@ -1,5 +1,6 @@
 #pragma once
 #include "LevelDefinition.h"
+#include "LevelTools.h"
 
 inline void addStandardFloor(
     LevelDefinition& level,
@@ -273,7 +274,110 @@ inline LevelDefinition FiniteLevel_Level2()
     // =========================
     // FINISH
     // =========================
-    addFinish(level, level.length - 150);
+    addFinish(level, x);
+
+    return level;
+}
+
+inline LevelDefinition FiniteLevel_Level3()
+{
+    LevelDefinition level{};
+    level.type = LevelType::Finite;
+
+    constexpr int FLOOR_WIDTH = 400;
+    constexpr int TILES = 32;
+    constexpr float GRID = 40.0f;
+
+    level.length = TILES * FLOOR_WIDTH;
+
+    LevelTools::floor(level, TILES);
+
+    float x = 800.0f;
+
+
+    
+    LevelTools::staircase(level, x, 3, 5.0f);
+    LevelTools::floorDeathStrip(level, x - 100, 700.0f);
+
+    // =========================
+    // SECTION 1 – Fast Rhythm
+    // =========================
+    x += 850;
+
+    LevelTools::addTriple(level, x);
+    LevelTools::spike(level, x);
+    x += 900;
+
+    LevelTools::spike(level, x);
+    LevelTools::spike(level, x + 2 * GRID);
+    x += 400;
+
+    // =========================
+    // SECTION 2 – Stair Pressure
+    // =========================
+    constexpr int STAIR_STEPS = 5;
+    constexpr float STAIR_SPACING = 2.0f;
+    constexpr float STAIR_RUN = (STAIR_STEPS - 1) * STAIR_SPACING * GRID + GRID;
+
+    LevelTools::staircase(level, x, STAIR_STEPS, STAIR_SPACING, false);
+    x += STAIR_RUN + 120.0f;
+    LevelTools::staircase(level, x, STAIR_STEPS, STAIR_SPACING, true);
+    x += STAIR_RUN + 400.0f;
+
+    LevelTools::addTriple(level, x);
+    x += 900;
+
+    // =========================
+    // SECTION 3 – Ground Control
+    // =========================
+    for (int i = 0; i < 5; i++)
+    {
+        LevelTools::spike(level, x + i * 6 * GRID);
+    }
+
+    x += 1300;
+
+    // =========================
+    // SECTION 4 – Ship Portal
+    // =========================
+    LevelTools::portal(level, x, PortalType::Ship);
+    x += 800;
+
+    // =========================
+    // SECTION 5 – Tight Fly (CLEAN VERSION)
+    // =========================
+
+    float flyLength = 25 * GRID;
+    float flyGap = 120.0f;   // tune this to change difficulty
+
+    LevelTools::flySection(level, x, flyLength, flyGap);
+
+    x += flyLength + 600;
+
+    // =========================
+    // SECTION 6 – Back To Cube
+    // =========================
+    LevelTools::portal(level, x, PortalType::Cube);
+    x += 900;
+
+    // =========================
+    // FINAL PRESSURE
+    // =========================
+    LevelTools::addTriple(level, x);
+    x += 700;
+
+    LevelTools::spike(level, x);
+    LevelTools::spike(level, x + GRID);
+    LevelTools::spike(level, x + 2 * GRID);
+    x += 800;
+
+    LevelTools::addTriple(level, x);
+    x += 1000;
+
+    // =========================
+    // FINISH
+    // =========================
+    LevelTools::finish(level, level.length - 150);
 
     return level;
 }

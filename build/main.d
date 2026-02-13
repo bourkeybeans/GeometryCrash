@@ -49,7 +49,7 @@ build/main.o: src/main.cpp /opt/homebrew/include/SDL2/SDL.h \
   /opt/homebrew/include/SDL2/SDL_locale.h \
   /opt/homebrew/include/SDL2/SDL_misc.h src/Game.h src/Player.h \
   src/Portal.h src/WorldSettings.h src/Level.h src/Obstacle.h \
-  src/LevelDefinition.h src/Levels.h
+  src/LevelDefinition.h src/Levels.h src/LevelTools.h
 /opt/homebrew/include/SDL2/SDL.h:
 /opt/homebrew/include/SDL2/SDL_main.h:
 /opt/homebrew/include/SDL2/SDL_stdinc.h:
@@ -108,3 +108,4 @@ src/Level.h:
 src/Obstacle.h:
 src/LevelDefinition.h:
 src/Levels.h:
+src/LevelTools.h:
