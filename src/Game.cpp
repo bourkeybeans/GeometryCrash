@@ -86,6 +86,14 @@ void Game::update(float dt)
 void Game::checkCollisions()
 {
     SDL_Rect playerBounds = player.getBounds();
+    bool isCube = (player.getMode() == GameMode::Cube);
+
+    // Grounding is resolved fresh each frame for cube mode.
+    // If no floor/solid collision is found below, player stays airborne.
+    if (isCube)
+    {
+        player.setGrounded(false);
+    }
 
     for (const auto& obstacle : level.getObstacles())
     {
@@ -135,7 +143,7 @@ void Game::checkCollisions()
         }
 
         //  Cube rules 
-        if (player.getMode() == GameMode::Cube)
+        if (isCube)
         {
             if (obstacle.getType() == ObstacleType::Solid ||
                 obstacle.getType() == ObstacleType::Floor)
