@@ -13,7 +13,7 @@ public:
     void render(SDL_Renderer* renderer) const;
     void reset();
     void setComplete();
-    bool isComplete();
+    bool isComplete() const;
 
 
     const std::vector<Obstacle>& getObstacles() const;
@@ -29,4 +29,3 @@ private:
     bool completed = false; 
     
 };
-

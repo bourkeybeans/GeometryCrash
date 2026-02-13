@@ -87,6 +87,7 @@ void Level::reset()
     {
         portal.reset();
     }
+    completed = false;
 
 }
 
@@ -104,6 +105,6 @@ void Level::setComplete(){
     this->completed = true;
 }
 
-bool Level::isComplete(){
+bool Level::isComplete() const{
     return this->completed;
 }

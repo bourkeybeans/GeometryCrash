@@ -104,6 +104,7 @@ void Game::checkCollisions()
 
         if (obstacle.getType() == ObstacleType::Finish){
             level.setComplete();
+            return;
         }
 
         // Ship and UFOrules
@@ -183,8 +184,6 @@ void Game::render()
     player.render(renderer);
     level.render(renderer);
 
-    SDL_RenderPresent(renderer);
-
     if (state == GameState::LevelComplete)
     {
         SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
@@ -198,6 +197,8 @@ void Game::render()
         SDL_Rect restartButton{540, 350, 200, 80};
         SDL_RenderFillRect(renderer, &restartButton);
     }
+
+    SDL_RenderPresent(renderer);
 
 }
 
