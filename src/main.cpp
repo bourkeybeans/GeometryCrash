@@ -40,7 +40,7 @@ int main(int argc, char* argv[])
         return 1;
     }
 
-    LevelDefinition def = EndlessLevel1();
+    LevelDefinition def = FiniteLevel_Basic1();
     Game game(renderer, def);
     game.run();
 

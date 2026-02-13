@@ -40,6 +40,25 @@ void Game::handleEvents()
             running = false;
 
         player.handleInput(event);
+
+        if (state == GameState::LevelComplete)
+    {
+        if (event.type == SDL_MOUSEBUTTONDOWN)
+        {
+            int mx = event.button.x;
+            int my = event.button.y;
+
+            SDL_Rect restartButton{540, 350, 200, 80};
+
+            if (mx >= restartButton.x &&
+                mx <= restartButton.x + restartButton.w &&
+                my >= restartButton.y &&
+                my <= restartButton.y + restartButton.h)
+            {
+                restartLevel();
+            }
+        }
+    }
     }
 }
 
@@ -48,12 +67,19 @@ void Game::handleEvents()
 
 void Game::update(float dt)
 {
-    player.update(dt);
+    if (state == GameState::Playing)
+    {
+        player.update(dt);
+        level.update(dt, world);
+        checkCollisions();
 
-    level.update(dt, world);
-
-    checkCollisions();
+        if (level.isComplete())
+        {
+            state = GameState::LevelComplete;
+        }
+    }
 }
+
 
 
 
@@ -74,6 +100,10 @@ void Game::checkCollisions()
             player.reset();
             level.reset();
             return;
+        }
+
+        if (obstacle.getType() == ObstacleType::Finish){
+            level.setComplete();
         }
 
         // Ship and UFOrules
@@ -122,6 +152,8 @@ void Game::checkCollisions()
                 }
             }
         }
+
+        
     }
 
 
@@ -152,4 +184,26 @@ void Game::render()
     level.render(renderer);
 
     SDL_RenderPresent(renderer);
+
+    if (state == GameState::LevelComplete)
+    {
+        SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 180);
+
+        SDL_Rect overlay{0, 0, 1280, 720};
+        SDL_RenderFillRect(renderer, &overlay);
+
+        SDL_SetRenderDrawColor(renderer, 0, 200, 0, 255);
+
+        SDL_Rect restartButton{540, 350, 200, 80};
+        SDL_RenderFillRect(renderer, &restartButton);
+    }
+
+}
+
+void Game::restartLevel()
+{
+    level.reset();
+    player.reset();
+    state = GameState::Playing;
 }

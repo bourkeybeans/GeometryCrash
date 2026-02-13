@@ -4,6 +4,13 @@
 #include "Level.h"
 #include "WorldSettings.h"
 
+enum class GameState
+{
+    Playing,
+    LevelComplete
+};
+
+
 class Game {
     
 public:
@@ -16,6 +23,7 @@ private:
     void update(float dt);
     void checkCollisions();
     void render();
+    void restartLevel();
 
     SDL_Renderer* renderer;
     bool running;
@@ -23,6 +31,7 @@ private:
 
     WorldSettings world;
     Player player;
+    GameState state = GameState::Playing;
     Level level;
 
 };

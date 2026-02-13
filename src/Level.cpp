@@ -23,6 +23,7 @@ Level::Level(const LevelDefinition& def)
             p.type
         );
     }
+
 }
 
 
@@ -97,4 +98,12 @@ const std::vector<Portal>& Level::getPortals() const
 std::vector<Portal>& Level::getPortals()
 {
     return portals;
+}
+
+void Level::setComplete(){
+    this->completed = true;
+}
+
+bool Level::isComplete(){
+    return this->completed;
 }

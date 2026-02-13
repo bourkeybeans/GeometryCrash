@@ -7,7 +7,6 @@ enum class LevelType {
     Finite
 };
 
-
 struct ObstacleDef {
     float x;
     float y;
@@ -27,4 +26,5 @@ struct LevelDefinition {
     float length;
     std::vector<ObstacleDef> obstacles;
     std::vector<PortalDef> portals;
+
 };

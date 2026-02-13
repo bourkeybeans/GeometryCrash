@@ -6,7 +6,8 @@ enum class ObstacleType{
     Floor,
     Solid,
     Lethal,
-    Trigger
+    Trigger,
+    Finish
 };
 
 class Obstacle {

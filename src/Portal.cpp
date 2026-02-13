@@ -31,17 +31,14 @@ void Portal::render(SDL_Renderer* renderer) const
     switch (type)
     {
         case PortalType::Ship:
-            // Pink
             SDL_SetRenderDrawColor(renderer, 255, 105, 180, 255);
             break;
 
         case PortalType::UFO:
-            // Orange
             SDL_SetRenderDrawColor(renderer, 255, 165, 0, 255);
             break;
 
         default:
-            // Fallback (blue)
             SDL_SetRenderDrawColor(renderer, 50, 200, 255, 255);
             break;
     }

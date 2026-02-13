@@ -12,6 +12,9 @@ public:
     void update(float dt, const WorldSettings& world);
     void render(SDL_Renderer* renderer) const;
     void reset();
+    void setComplete();
+    bool isComplete();
+
 
     const std::vector<Obstacle>& getObstacles() const;
     const std::vector<Portal>& getPortals() const;
@@ -23,6 +26,7 @@ private:
     std::vector<Obstacle> floorTiles;
     std::vector<Obstacle> obstacles;
     std::vector<Portal> portals;
+    bool completed = false; 
     
 };
 

@@ -40,6 +40,10 @@ void Obstacle::render(SDL_Renderer* renderer) const
             SDL_SetRenderDrawColor(renderer, 50, 200, 255, 255);
             break;
 
+        case ObstacleType::Finish:
+            SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
+            break;
+
         default:
             // Safety: if enum ever gets corrupted / mismatched, don't crash or draw random
             SDL_SetRenderDrawColor(renderer, 255, 255, 0, 255);
