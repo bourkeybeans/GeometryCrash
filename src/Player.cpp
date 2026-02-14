@@ -2,7 +2,7 @@
 #include <iostream>
 
 
-constexpr float GRAVITY = 2000.0f;
+constexpr float GRAVITY = 2400.0f;
 constexpr float JUMP_VELOCITY = -700.0f;
 constexpr float GROUND_Y = 400.0f;
 constexpr float SHIP_THRUST = 3200.0f;
@@ -50,12 +50,23 @@ void Player::update(float dt)
 
 void Player::handleGravity(float dt)
 {
-    if (!grounded)
+    float gravity = GRAVITY;
+
+    if (mode == GameMode::Ship)
+        gravity = GRAVITY * 0.6f;   // ship gravity much lower
+
+    else if (mode == GameMode::UFO)
+        gravity = GRAVITY * 1;    // UFO medium gravity
+
+    // cube uses full gravity
+
+    if (!grounded || mode == GameMode::Ship || mode == GameMode::UFO)
     {
-        vy += GRAVITY * dt;
+        vy += gravity * dt;
         y += vy * dt;
     }
 }
+
 
 
 

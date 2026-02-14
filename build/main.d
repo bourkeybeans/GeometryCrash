@@ -49,7 +49,11 @@ build/main.o: src/main.cpp /opt/homebrew/include/SDL2/SDL.h \
   /opt/homebrew/include/SDL2/SDL_locale.h \
   /opt/homebrew/include/SDL2/SDL_misc.h src/Game.h src/Player.h \
   src/Portal.h src/WorldSettings.h src/Level.h src/Obstacle.h \
-  src/LevelDefinition.h src/Levels.h src/LevelTools.h
+  src/LevelDefinition.h src/Levels.h src/levels/Common.h \
+  src/levels/../LevelDefinition.h src/levels/EndlessLevel1.h \
+  src/levels/FiniteLevelBasic1.h src/levels/FiniteLevelLevel2.h \
+  src/levels/FiniteLevelLevel3.h src/levels/../LevelTools.h \
+  src/levels/FiniteLevelLevel4.h
 /opt/homebrew/include/SDL2/SDL.h:
 /opt/homebrew/include/SDL2/SDL_main.h:
 /opt/homebrew/include/SDL2/SDL_stdinc.h:
@@ -108,4 +112,11 @@ src/Level.h:
 src/Obstacle.h:
 src/LevelDefinition.h:
 src/Levels.h:
-src/LevelTools.h:
+src/levels/Common.h:
+src/levels/../LevelDefinition.h:
+src/levels/EndlessLevel1.h:
+src/levels/FiniteLevelBasic1.h:
+src/levels/FiniteLevelLevel2.h:
+src/levels/FiniteLevelLevel3.h:
+src/levels/../LevelTools.h:
+src/levels/FiniteLevelLevel4.h:

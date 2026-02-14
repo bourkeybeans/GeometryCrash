@@ -2,6 +2,8 @@
 #include <SDL.h>
 #include "Level.h"
 
+constexpr bool GODMODE = true;
+
 Game::Game(SDL_Renderer* renderer, const LevelDefinition& def)
     : renderer(renderer),
       running(true),
@@ -105,9 +107,13 @@ void Game::checkCollisions()
         // Always lethal 
         if (obstacle.getType() == ObstacleType::Lethal)
         {
+            if (!GODMODE)
+            {
             player.reset();
             level.reset();
             return;
+            }
+            
         }
 
         if (obstacle.getType() == ObstacleType::Finish){
