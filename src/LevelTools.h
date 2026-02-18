@@ -30,6 +30,8 @@ public:
     static void addTriple(LevelDefinition& level, float x);
     static void lethalRect(LevelDefinition& level, float x, float y, float w, float h);
 
+    static void portalGate(LevelDefinition& level, float x, PortalType type);
+
     static void flySection(
     LevelDefinition& level,
     float startX,

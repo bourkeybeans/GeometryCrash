@@ -45,7 +45,7 @@ inline LevelDefinition FiniteLevel_Level4()
     x += 560.0f;
 
     LevelTools::spike(level, x + 2 * GRID);
-    x += 140.0f;
+    x += 240.0f;
 
     LevelTools::spike(level, x);
     x += 400;
@@ -62,7 +62,8 @@ inline LevelDefinition FiniteLevel_Level4()
 
     LevelTools::floorDeathStrip(level, midLethalStart, x - midLethalStart);
 
-    LevelTools::portal(level, x, PortalType::Ship);
+    x += 120;
+    LevelTools::portalGate(level, x, PortalType::Ship);
     x += 650.0f;
 
     LevelTools::flySection(level, x, 13 * GRID, 170.0f);
@@ -76,7 +77,7 @@ inline LevelDefinition FiniteLevel_Level4()
     LevelTools::ufoCorridor(level, x, 8, GRID * 3.2f, 110.0f, 115.0f, 1);
     x += 8 * GRID * 3.2f + 320.0f;
 
-    LevelTools::portal(level, x, PortalType::Cube);
+    LevelTools::portalGate(level, x, PortalType::Cube);
     x += 380.0f;
 
     constexpr int RETURN_STEPS = 6;
@@ -100,26 +101,27 @@ inline LevelDefinition FiniteLevel_Level4()
 
     LevelTools::floorDeathStrip(level, returnLethalStart, x - returnLethalStart - 300);
 
-    LevelTools::portal(level, x, PortalType::UFO);
+    LevelTools::portalGate(level, x, PortalType::UFO);
     x += 500.0f;
 
     LevelTools::ufoCorridor(level, x, 10, GRID * 2.8f, 135.0f, 140.0f, 1);
     x += 10 * GRID * 2.8f + 360.0f;
 
-    LevelTools::portal(level, x, PortalType::Cube);
+    LevelTools::portalGate(level, x, PortalType::Cube);
     x += 320.0f;
 
     LevelTools::addTriple(level, x);
     x += 340.0f;
 
-    constexpr int FINAL_RAMP_STEPS = 5;
+    constexpr int FINAL_RAMP_STEPS = 4;
     constexpr float FINAL_RAMP_SPACING = 1.3f;
     constexpr float FINAL_RAMP_RUN =
         (FINAL_RAMP_STEPS - 1) * FINAL_RAMP_SPACING * GRID + GRID;
     LevelTools::staircase(level, x, FINAL_RAMP_STEPS, FINAL_RAMP_SPACING, false);
-    x += FINAL_RAMP_RUN + 110.0f;
+    x += FINAL_RAMP_RUN + 250.0f;
 
-    LevelTools::portal(level, x, PortalType::Ship);
+
+    LevelTools::portalGate(level, x, PortalType::Ship);
     x += 260.0f;
 
     float finalFlyLethalStart = x - 80.0f;
@@ -153,7 +155,7 @@ inline LevelDefinition FiniteLevel_Level4()
 
     x += finalFlyWidth;
 
-    LevelTools::portal(level, x, PortalType::Cube);
+    LevelTools::portalGate(level, x, PortalType::Cube);
     x += 260.0f;
 
     LevelTools::finish(level, x);

@@ -238,3 +238,29 @@ void LevelTools::ufoCorridor(
         lethalRect(level, x, bottomY, pillarW, floorTop - bottomY);
     }
 }
+
+void LevelTools::portalGate(LevelDefinition& level, float x, PortalType type)
+{
+    constexpr float PORTAL_WIDTH  = 40.0f;
+    constexpr float PORTAL_HEIGHT = 80.0f;
+    constexpr float GATE_WIDTH    = 40.0f;
+
+    float portalTop = FLOOR_Y - PORTAL_HEIGHT;
+    float portalBottom = FLOOR_Y;
+
+    float gateLeft = x;
+
+    // lethal ABOVE portal
+    lethalRect(
+        level,
+        gateLeft,
+        0.0f,
+        GATE_WIDTH,
+        portalTop
+    );
+
+
+    // place portal
+    portal(level, x, type);
+}
+

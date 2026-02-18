@@ -179,8 +179,7 @@ void Player::handleInput(const SDL_Event& event)
 void Player::handleCubeInput(const SDL_Event& event)
 {
     if (event.type == SDL_KEYDOWN &&
-        event.key.keysym.sym == SDLK_SPACE &&
-        !event.key.repeat)
+        event.key.keysym.sym == SDLK_SPACE)
     {
         jumpBuffered = true;
         jumpBufferTime = 0.15f;
